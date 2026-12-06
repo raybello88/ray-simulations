@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.pyc
+teardown-out/*
+!teardown-out/dist/
+sims/teardown-out/
