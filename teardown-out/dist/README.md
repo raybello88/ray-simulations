@@ -18,6 +18,7 @@ Páginas HTML generadas con el skill **teardown**. Cada archivo es autónomo y f
 | `sewing-live.html`, `sewing-film.html` | Máquina de coser |
 | `espresso-live.html` | Cafetera espresso |
 | `crispetas-live.html` | Máquina de crispetas |
+| `helado-live.html` | Máquina de helado suave: cilindro congelador, batidor y ciclo de frío (valores típicos) |
 | `cohete-live.html` | Cohete |
 | `cessna-live.html` | Avioneta Cessna |
 | `strandbeest-live.html` | Strandbeest |

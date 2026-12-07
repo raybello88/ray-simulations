@@ -5,6 +5,11 @@ Este repositorio tiene despliegue automático.
 Repositorio Git:
 https://github.com/raybello88/ray-simulations
 
+Despliegue:
+Netlify conectado al repositorio anterior.
+
+URL base de Netlify: PENDIENTE (pedirla al usuario y anotarla aquí).
+
 Reglas obligatorias:
 
 1. Toda simulación final debe guardarse en:
@@ -21,12 +26,29 @@ Reglas obligatorias:
 4. Después del push:
    - asumir que Netlify realizará el despliegue.
 
-5. Entregar al usuario la URL pública.
+5. Entregar al usuario la URL pública, que es SIEMPRE la URL de Netlify.
 
 6. No preguntar si se desea conservar simulaciones antiguas.
    Siempre conservarlas.
 
 7. No utilizar Remove-Item sobre archivos HTML de dist.
+
+## Publicación: solo Netlify
+
+La única infraestructura de publicación es este repositorio Git con Netlify. Está prohibido usar:
+
+- Claude Artifacts
+- URLs de Claude (claude.ai)
+- GitHub Pages
+- Sistemas alternativos de despliegue
+- Soluciones temporales de vista previa
+
+No se generan ni se proponen enlaces de Claude Artifacts ni de GitHub Pages, y no se crean sistemas
+alternativos de alojamiento.
+
+Cuando el usuario pida publicar una simulación, el flujo es siempre:
+
+Generar HTML → Guardar en teardown-out/dist → Commit → Push a origin main → Esperar despliegue de Netlify → Entregar URL de Netlify
 
 8. Todas las simulaciones generadas con la skill Teardown deben usar la plantilla responsive para móvil y escritorio:
    - Meta viewport: `<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">` (la pone `sims/build.mjs`).
