@@ -3,6 +3,7 @@
 // on the wheel. Left alone it plays the film's script as an auto tour with the operator's cursor, looped; a click,
 // drag, wheel or key hands control to the visitor, and 25 s of quiet hands it back. Wind drives the crank here too:
 // theta is integrated frame by frame, and the console reads its last seconds from a short history.
+import {createResponsive} from '../kit/responsive.js';
 import {warmComposer} from '../kit/warm.js';
 import {legAt, legZ, phaseOf, S} from './beast.js';
 import {createConsole, VIEW_KEYS, WIND_MAX} from './console.js';
@@ -51,6 +52,7 @@ export function runLive() {
   const st = createBeestStage({canvas, palette: 'dune', ink: 0.7});
   st.usePrintRing(640);
   const ui = createConsole(app);
+  const rs = createResponsive({app, W, H, ui, top});
   const tourCursorAt = makeCursor(ui);
 
   // ------------------------------------------------------------ quality tiers
@@ -74,9 +76,7 @@ export function runLive() {
   // ------------------------------------------------------------ fit the 1600 x 900 console into the window
   let scale = 1;
   const fit = () => {
-    const h = innerHeight - top;
-    scale = Math.min(innerWidth / W, h / H);
-    app.style.transform = `translate(${(innerWidth - W * scale) / 2}px, ${top + (h - H * scale) / 2}px) scale(${scale})`;
+    scale = rs.fit();
     st.resize(W, H, clamp((devicePixelRatio || 1) * scale, 0.75, TIERS[tier].pr));
   };
   addEventListener('resize', fit);
@@ -90,6 +90,7 @@ export function runLive() {
   const tourChip = document.createElement('div');
   tourChip.className = 'tourchip';
   ui.root.appendChild(tourChip);
+  rs.tour(tourChip);
   const turnNote = document.createElement('div');
   turnNote.className = 'turn';
   turnNote.textContent = 'Turn your phone sideways for the full console';
@@ -235,6 +236,7 @@ export function runLive() {
       onMove(e);
     });
   }
+  rs.slider({name: 'WIND SPEED', set: (k) => (windTarget = k * WIND_MAX), get: () => windTarget / WIND_MAX, text: () => `${windTarget.toFixed(1)} m/s`});
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const key = e.key.toLowerCase();

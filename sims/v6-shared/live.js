@@ -2,6 +2,7 @@
 // speed (the dyno's job), ACELERADOR sets the pedal. Six views, three display modes, labels, orbit by drag, zoom on
 // the wheel. The crank and the gas are drawn SLOW times slower than life; the turbo physics runs in real time. Left alone it plays film.js's script as an auto tour with a cursor; any
 // click, drag, wheel or key hands control over, 25 s of quiet hands it back.
+import {createResponsive} from '../kit/responsive.js';
 import {warmComposer} from '../kit/warm.js';
 import {createConsole, MODES, SLIDERS, TOGGLES, VIEWS} from './console.js';
 import {cursorAt, DURATION, INIT, SCRIPT, VIEW_FN, VIEW_LABELS, VIEW_NOTE} from './film.js';
@@ -45,6 +46,7 @@ export function runLive() {
   app.appendChild(canvas);
   const st = createV6Stage({canvas});
   const ui = createConsole(app);
+  const rs = createResponsive({app, W, H, ui});
 
   // ------------------------------------------------------------ quality tiers
   const TIERS = [
@@ -56,8 +58,7 @@ export function runLive() {
   let tier = light ? 2 : 0;
   let scale = 1;
   const fit = () => {
-    scale = Math.min(innerWidth / W, innerHeight / H);
-    app.style.transform = `translate(${(innerWidth - W * scale) / 2}px, ${(innerHeight - H * scale) / 2}px) scale(${scale})`;
+    scale = rs.fit();
     st.resize(W, H, clamp((devicePixelRatio || 1) * scale, 0.75, TIERS[tier].pr));
   };
   const applyTier = () => {
@@ -74,6 +75,7 @@ export function runLive() {
   const tourChip = document.createElement('div');
   tourChip.className = 'tourchip';
   ui.root.appendChild(tourChip);
+  rs.tour(tourChip);
   const turnNote = document.createElement('div');
   turnNote.className = 'turn';
   turnNote.textContent = 'Gira el móvil para ver la consola completa';
@@ -170,6 +172,7 @@ export function runLive() {
       act(k);
     });
   for (const [k, s] of Object.entries(ui.sliders)) {
+    rs.slider({name: s.name, set: (u) => (S.sl[k] = slVal(k, u)), get: () => (S.sl[k] - s.min) / (s.max - s.min), text: () => `${s.fmt ? s.fmt(S.sl[k]) : S.sl[k].toFixed(2)} ${s.unit || ''}`});
     const d = document.createElement('div');
     d.className = 'hit';
     Object.assign(d.style, {left: `${s.x - 10}px`, top: `${s.y - 12}px`, width: `${s.w + 20}px`, height: '24px'});

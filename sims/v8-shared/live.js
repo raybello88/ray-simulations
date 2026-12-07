@@ -3,6 +3,7 @@
 // the firing order to pick the tracked cylinder, PAUSE and ±15°, the engine speed and playback sliders, an orbit you
 // drag, a zoom on the wheel, H to hide the overlay. Left alone it plays the film's script as an auto tour with the
 // operator's cursor, looped; a click, drag, wheel or key hands control to the visitor, 25 s of quiet hands it back.
+import {createResponsive} from '../kit/responsive.js';
 import {warmComposer} from '../kit/warm.js';
 import {CAMS, createConsole, CUTS, OVERLAYS, RPM_MAX} from './console.js';
 import {makeConsoleFrame, makeCursor, rpmAt, trackAt, camAt, camName, DURATION, SCRIPT, VIEW_FN} from './film.js';
@@ -52,6 +53,7 @@ export function runLive() {
   app.appendChild(canvas);
   const st = createV8Stage({canvas});
   const ui = createConsole(app);
+  const rs = createResponsive({app, W, H, ui, top});
   const tourCursor = makeCursor(ui);
   const frameConsole = makeConsoleFrame(ui, st);
 
@@ -65,9 +67,7 @@ export function runLive() {
   let tier = light ? 2 : 0;
   let scale = 1;
   const fit = () => {
-    const h = innerHeight - top;
-    scale = Math.min(innerWidth / W, h / H);
-    app.style.transform = `translate(${(innerWidth - W * scale) / 2}px, ${top + (h - H * scale) / 2}px) scale(${scale})`;
+    scale = rs.fit();
     st.resize(W, H, clamp((devicePixelRatio || 1) * scale, 0.75, TIERS[tier].pr));
   };
   const applyTier = () => {
@@ -85,6 +85,7 @@ export function runLive() {
   const tourChip = document.createElement('div');
   tourChip.className = 'tourchip';
   ui.root.appendChild(tourChip);
+  rs.tour(tourChip);
   const note = document.createElement('div');
   note.className = 'turn';
   note.textContent = 'Turn your phone sideways for the full console';
@@ -218,6 +219,8 @@ export function runLive() {
     });
     ui.root.appendChild(d);
   };
+  rs.slider({name: 'ENGINE SPEED', set: (k) => (rpmTarget = clamp(k * RPM_MAX, 300, RPM_MAX)), get: () => rpmTarget / RPM_MAX, text: () => `${Math.round(rpmTarget)} rpm`});
+  rs.slider({name: 'PLAYBACK', set: (k) => (playI = Math.round(k * (PLAYS.length - 1))), get: () => playI / (PLAYS.length - 1)});
   slider(ui.speedKnob, (k) => (rpmTarget = clamp(k * RPM_MAX, 300, RPM_MAX)));
   slider(ui.playKnob, (k) => (playI = Math.round(k * (PLAYS.length - 1))));
   addEventListener('keydown', (e) => {

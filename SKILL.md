@@ -64,6 +64,7 @@ For a machine outside `SKILL_DIR`, make a folder with a `main.js` and import the
 
 - **Test on an integrated GPU.** A page that runs at 60 fps on a desktop card can drop to 15 fps on a laptop's built-in one. The examples carry quality tiers (`TIERS` in `live.js`): no AO, lower pixel ratio, smaller shadow maps, panels redrawn every other frame. Find the expensive shader first: a displacement computed 5 times per vertex costs more than every tier together.
 - **Warm the shaders.** `kit/warm.js` compiles every program in parallel before the first frame, so the page never freezes on first draw.
+- **Responsive, always.** Every live page uses `kit/responsive.js`: `const rs = createResponsive({app, W, H, ui})` right after the console, `scale = rs.fit()` inside `fit()` before `st.resize(...)`, `rs.slider({name, set, get, text})` for every slider (u in 0..1) and `rs.tour(tourChip)`. Under 768 px wide, or on any touch screen under 1400 px wide (phones and tablets), the stage scales whole (never stretch the canvas alone) and fits the width and a touch dock mirrors every button at 44 px or more; the desktop look is unchanged. Check a new page at 390 x 844, 844 x 390, tablet 768 x 1024 and 1180 x 820 (touch) and desktop before calling it done; see "Responsive Design Rules" in CLAUDE.md.
 - **Keep the page under 1 MB.** Link crawlers (X, Slack) read the share card from the HTML and give up on a 15 MB page. Big models go out as files next to the page: `build.json` → `{"external": {"heavy.glb": "light.glb"}}`.
 
 ## render(t) contract

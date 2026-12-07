@@ -3,6 +3,7 @@
 // heat), six views, four display modes, an orbit you drag and a zoom on the wheel. Left alone it plays the film's
 // script as an auto tour with the operator's cursor, looped heat after heat; a click, drag, wheel or key hands control
 // to the visitor, 25 s of quiet hands it back.
+import {createResponsive} from '../kit/responsive.js';
 import {warmComposer} from '../kit/warm.js';
 import {HEAT} from './arc.js';
 import {createConsole, DISPLAY, VIEWS} from './console.js';
@@ -50,6 +51,7 @@ export function runLive() {
   app.appendChild(canvas);
   const st = createStage({canvas});
   const ui = createConsole(app);
+  const rs = createResponsive({app, W, H, ui});
   const tourCursor = makeCursor(ui);
   const frameConsole = makeConsoleFrame(ui, st);
 
@@ -63,8 +65,7 @@ export function runLive() {
   let tier = light ? 2 : 0;
   let scale = 1;
   const fit = () => {
-    scale = Math.min(innerWidth / W, innerHeight / H);
-    app.style.transform = `translate(${(innerWidth - W * scale) / 2}px, ${(innerHeight - H * scale) / 2}px) scale(${scale})`;
+    scale = rs.fit();
     st.resize(W, H, clamp((devicePixelRatio || 1) * scale, 0.75, TIERS[tier].pr));
   };
   const applyTier = () => {
@@ -81,6 +82,7 @@ export function runLive() {
   const tourChip = document.createElement('div');
   tourChip.className = 'tourchip';
   ui.root.appendChild(tourChip);
+  rs.tour(tourChip);
   const note = document.createElement('div');
   note.className = 'turn';
   note.textContent = 'Gira el teléfono para ver la consola completa';
@@ -192,6 +194,11 @@ export function runLive() {
     tm = Math.floor(tm / HEAT) * HEAT + Math.min(k, 0.9999) * HEAT;
     paused = true;
   });
+  rs.slider({name: 'MINUTO DE LA COLADA', set: (k) => {
+    tm = Math.floor(tm / HEAT) * HEAT + Math.min(k, 0.9999) * HEAT;
+    paused = true;
+  }, get: () => (tm % HEAT) / HEAT});
+  rs.slider({name: 'VELOCIDAD', set: (k) => (mps = SPEED[0] + k * (SPEED[1] - SPEED[0])), get: () => (mps - SPEED[0]) / (SPEED[1] - SPEED[0])});
   slider(ui.SP.x, ui.SP.w, 830, 22, (k) => (mps = SPEED[0] + k * (SPEED[1] - SPEED[0])));
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
