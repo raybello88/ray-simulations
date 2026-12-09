@@ -9,6 +9,7 @@ Despliegue:
 Netlify conectado al repositorio anterior.
 
 URL base de Netlify: PENDIENTE (pedirla al usuario y anotarla aquí).
+`netlify.toml` publica `teardown-out/dist` sin build: cada simulación queda en `https://<sitio>.netlify.app/<nombre>.html` y la portada `index.html` las lista todas. Al crear una simulación nueva, agrégala a `teardown-out/dist/index.html`.
 
 Reglas obligatorias:
 

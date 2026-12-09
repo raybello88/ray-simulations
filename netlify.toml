@@ -1,0 +1,5 @@
+# Netlify publica la carpeta de simulaciones tal cual: sin paso de build.
+# Cada HTML de teardown-out/dist queda en https://<sitio>.netlify.app/<nombre>.html
+[build]
+  publish = "teardown-out/dist"
+  command = ""
