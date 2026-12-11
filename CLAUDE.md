@@ -8,8 +8,8 @@ https://github.com/raybello88/ray-simulations
 Despliegue:
 Netlify conectado al repositorio anterior.
 
-URL base de Netlify (sitio de producción): https://ray-simulation-n200.netlify.app
-`netlify.toml` publica `teardown-out/dist` sin build: cada simulación queda en `https://ray-simulation-n200.netlify.app/<nombre>.html` y la portada `index.html` las lista todas. Al crear una simulación nueva, agrégala a `teardown-out/dist/index.html`.
+URL base de Netlify (sitio de producción): https://ray-simulations-guix.netlify.app
+`netlify.toml` publica `teardown-out/dist` sin build: cada simulación queda en `https://ray-simulations-guix.netlify.app/<nombre>.html` y la portada `index.html` las lista todas. Al crear una simulación nueva, agrégala a `teardown-out/dist/index.html`.
 
 Reglas obligatorias:
 
@@ -77,7 +77,7 @@ Tampoco se dejan simulaciones solamente locales: un enlace `file:///` no es una 
 3. `git add .` → `git commit` → `git push origin main`.
 4. Verificar que GitHub recibió el archivo: `git ls-tree origin/main teardown-out/dist/<nombre>-live.html`
    y la URL raw de GitHub devuelve 200 con el tamaño correcto.
-5. Comprobar que `https://ray-simulation-n200.netlify.app/<nombre>-live.html` devuelve 200 y entregar únicamente esa URL.
+5. Comprobar que `https://ray-simulations-guix.netlify.app/<nombre>-live.html` devuelve 200 y entregar únicamente esa URL.
    Siempre el mismo sitio de Netlify, el asociado a raybello88/ray-simulations.
 6. Si Netlify no está conectado (la página da 404 después del push), detenerse e indicar
    exactamente qué configuración falta: importar el repositorio en app.netlify.com (Add new project → Import an
